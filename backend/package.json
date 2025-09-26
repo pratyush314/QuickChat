@@ -4,12 +4,13 @@
   "main": "index.js",
   "type": "module",
   "imports": {
-    "#config": "./config",
-    "#controllers": "./controllers",
-    "#middlewares": "./middlewares",
-    "#models": "./models",
-    "#services": "./services",
-    "#utils": "./utils"
+    "#config/*": "./config/*",
+    "#controllers/*": "./controllers/*",
+    "#middlewares/*": "./middlewares/*",
+    "#models/*": "./models/*",
+    "#services/*": "./services/*",
+    "#utils/*": "./utils/*",
+    "#routes/*": "./routes/*"
   },
   "scripts": {
     "dev": "node --watch server.js"
