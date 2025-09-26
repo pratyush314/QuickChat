@@ -14,10 +14,7 @@ const Home = () => {
             : "md:grid-cols-2"
         }`}
       >
-        <Sidebar
-          selectedUser={selectedUser}
-          setSelectedUser={setSelectedUser}
-        />
+        <Sidebar />
         <ChatContainer
           selectedUser={selectedUser}
           setSelectedUser={setSelectedUser}
