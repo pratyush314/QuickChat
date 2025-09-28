@@ -85,9 +85,11 @@ export const ChatProvider = ({ children }) => {
     users,
     selectedUser,
     getUsers,
+    getMessages,
     setMessages,
     sendMessage,
     setSelectedUser,
+    setUnseenMessages,
     unseenMessages,
   };
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;

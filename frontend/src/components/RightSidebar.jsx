@@ -1,9 +1,16 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import assets, { imagesDummyData } from "../assets/assets";
 import { AuthContext } from "../../context/AuthContext";
+import { ChatContext } from "../../context/ChatContext";
 
-const RightSidebar = ({ selectedUser }) => {
-  const { logout } = useContext(AuthContext);
+const RightSidebar = () => {
+  const { logout, onlineUsers } = useContext(AuthContext);
+  const { selectedUser, messages } = useContext(ChatContext);
+  const [msgImages, setMsgImages] = useState([]);
+
+  useEffect(() => {
+    setMsgImages(messages.filter((msg) => msg.image).map((msg) => msg.image));
+  }, [messages]);
   return (
     selectedUser && (
       <div
@@ -18,7 +25,9 @@ const RightSidebar = ({ selectedUser }) => {
             className="w-20 aspect-[1/1] rounded-full"
           />
           <h1 className="px-10 text-xl font-medium mx-auto flex items-center gap-2">
-            <p className="w-2 h-2  rounded-full bg-green-500"></p>
+            {onlineUsers.includes(selectedUser._id) && (
+              <p className="w-2 h-2  rounded-full bg-green-500"></p>
+            )}
             {selectedUser.fullName}
           </h1>
           <p className="px-10 mx-auto">{selectedUser.bio}</p>
@@ -27,7 +36,7 @@ const RightSidebar = ({ selectedUser }) => {
         <div className="px-5 text-xs">
           <p>Media</p>
           <div className="mt-2 max-h-[200px] overflow-y-scroll grid grid-cols-2 gap-4 opacity-80">
-            {imagesDummyData.map((url, index) => (
+            {msgImages.map((url, index) => (
               <div
                 key={index}
                 onClick={() => window.open(url)}
